@@ -1,0 +1,342 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background-color: #000;
+}
+
+/* المنيو */
+.navbar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 30px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+.logo {
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #ff8c00;
+} /* لون برتقالي زي الحاويات */
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #ff8c00;
+}
+
+/* الهيرو سيكشن */
+.hero-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-image: url(Indian\ container.jpg); /* اسم الصورة بتاعتك */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3),
+    rgba(0, 0, 0, 0.7)
+  );
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.main-title {
+  color: white;
+  font-size: 5.5rem; /* عريض جداً */
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -2px; /* قربنا الحروف عشان تدي قوة */
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  text-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+}
+
+.hero-description {
+  color: #ddd;
+  font-size: 1.1rem;
+  max-width: 650px;
+  margin: 0 auto 40px auto;
+  line-height: 1.8;
+  letter-spacing: 1px;
+}
+
+.divider-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff8c00;
+  font-weight: 700;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.line {
+  width: 60px;
+  height: 2px;
+  background: #ff8c00;
+}
+
+.explore-btn {
+  padding: 15px 40px;
+  background: #ff8c00;
+  color: white;
+  border: none;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.explore-btn:hover {
+  background: white;
+  color: black;
+  transform: scale(1.1);
+}
+/* تنسيق قسم الخدمات */
+.services-section {
+  padding: 100px 10%;
+  background-color: #0b0b0b; /* لون أسود غامق شيك */
+  text-align: center;
+}
+
+.section-title h2 {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.title-line {
+  width: 80px;
+  height: 4px;
+  background: #ff8c00;
+  margin: 0 auto 50px auto;
+}
+
+/* حاوية الكروت */
+.services-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap; /* عشان لو فتحت من موبايل الكروت تنزل تحت بعض */
+}
+
+/* تنسيق الكارت الواحد */
+.service-card {
+  background: #151515;
+  padding: 40px 30px;
+  border-radius: 10px;
+  width: 300px;
+  transition: 0.4s;
+  border: 1px solid #222;
+}
+
+.service-card .icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  color: white;
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.service-card p {
+  color: #999;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* حركة عند الماوس (Hover) */
+.service-card:hover {
+  transform: translateY(-15px);
+  border-color: #ff8c00;
+  background: #1a1a1a;
+}
+
+.service-card.active {
+  border-color: #ff8c00;
+  box-shadow: 0 10px 30px rgba(255, 140, 0, 0.2);
+}
+.card-img {
+  width: 100%;
+  height: 180px; /* مقاس ثابت لكل الصور */
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* عشان الصورة تملى المربع من غير ما تتمط */
+  transition: 0.5s;
+}
+
+/* حركة حلوة لما توقف بالماوس على الكارت الصورة تكبر شوية */
+.service-card:hover .card-img img {
+  transform: scale(1.1);
+}
+/* تنسيق النافذة المنبثقة */
+.modal {
+  display: none; /* مخفية في الأول */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px); /* تأثير غبش ورا النافذة */
+}
+
+.modal-content {
+  background-color: #1a1a1a;
+  margin: 10% auto;
+  padding: 40px;
+  border: 1px solid #ff8c00;
+  width: 400px;
+  border-radius: 15px;
+  position: relative;
+  color: white;
+}
+
+.close-btn {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #999;
+}
+
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: #0b0b0b;
+  border: 1px solid #333;
+  color: white;
+  border-radius: 5px;
+}
+
+.send-btn {
+  width: 100%;
+  padding: 15px;
+  background: #ff8c00;
+  border: none;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+/* تنسيقات الموبايل والتابلت */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 3rem; /* تصغير العنوان عشان ميتكسرش */
+    letter-spacing: 2px;
+  }
+
+  .nav-links {
+    display: none; /* هنخفي المنيو العادية ونقدر نبدلها بـ Hamburger لاحقاً */
+  }
+
+  .services-container {
+    flex-direction: column; /* الكروت تنزل تحت بعض */
+    align-items: center;
+  }
+
+  .service-card {
+    width: 90%; /* الكارت ياخد عرض الشاشة تقريباً */
+  }
+
+  .modal-content {
+    width: 90%; /* الفورم تملى الشاشة في الموبايل */
+    margin: 20% auto;
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+.main-footer {
+  background-color: #050505;
+  padding: 40px 20px;
+  border-top: 1px solid #222;
+  text-align: center;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.team-signature {
+  letter-spacing: 1px;
+  font-weight: 400;
+}
+
+.team-name {
+  color: #ff8c00; /* نفس اللون البرتقالي الموحد للمشروع */
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.team-name:hover {
+  color: white;
+  text-shadow: 0 0 10px #ff8c00;
+}
